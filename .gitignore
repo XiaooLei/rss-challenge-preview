@@ -1,0 +1,15 @@
+# Large local datasets and caches.
+data/
+openpi-baseline/
+
+# Raw sampled videos are large. Use reports/video_contact_sheets for GitHub-friendly previews.
+reports/video_samples/
+reports/video_contact_sheets/
+reports/trajectory_inspection/
+
+# Hugging Face local cache metadata.
+**/.cache/huggingface/
+
+# Python/cache artifacts.
+__pycache__/
+*.pyc

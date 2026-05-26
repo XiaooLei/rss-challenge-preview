@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSS Challenge Dataset Preview</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --line: #e5e7eb;
+      --accent: #0f766e;
+      --accent-2: #7c3aed;
+      --warn: #b45309;
+      --code: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 34px 28px 30px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      max-width: 960px;
+      color: #d1d5db;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    nav a {
+      color: var(--accent);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 17px;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin-top: 8px; }
+    code {
+      background: var(--code);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.92em;
+    }
+    pre {
+      background: #0b1020;
+      color: #e5e7eb;
+      border-radius: 6px;
+      padding: 12px;
+      overflow: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 9px;
+      text-align: left;
+    }
+    th { background: #f3f4f6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .card h3 { margin-top: 0; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      margin-right: 6px;
+      background: #ecfeff;
+      color: #155e75;
+    }
+    .warn {
+      border-left: 4px solid var(--warn);
+      padding: 10px 12px;
+      background: #fffbeb;
+      color: #78350f;
+      margin: 12px 0;
+    }
+    .ok {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #ecfdf5;
+      color: #064e3b;
+      margin: 12px 0;
+    }
+    .video-row {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 18px;
+    }
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    video {
+      width: 100%;
+      background: #111;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    .plot img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+    .label {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    .links a {
+      color: var(--accent);
+      margin-right: 12px;
+    }
+    .frame-episode {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 18px;
+    }
+    .frame-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .frame-controls button {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .frame-controls button:hover {
+      background: #f3f4f6;
+    }
+    .frame-controls input[type=range] {
+      flex: 1 1 280px;
+    }
+    .frame-label {
+      font-weight: 700;
+      min-width: 92px;
+    }
+    .frame-views {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .frame-view {
+      background: #111827;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .frame-view-title {
+      color: white;
+      background: #111827;
+      font-size: 13px;
+      padding: 7px 9px;
+    }
+    .frame-view img {
+      display: block;
+      width: 100%;
+      background: #111827;
+    }
+    .frame-slices {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .frame-slice {
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      background: #eef2ff;
+      font-size: 10px;
+      padding: 0;
+      cursor: pointer;
+    }
+    .frame-slice.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    @media (max-width: 900px) {
+      .grid, .videos, .frame-views { grid-template-columns: 1fr; }
+      header h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RSS Challenge Dataset Preview</h1>
+    <p>Local preview of sampled expert, failure, and success/HIL trajectories from the Phase 1 bimanual YAM dataset.</p>
+  </header>
+  <main>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#schema">Schema</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#samples">Sampled Trajectories</a>
+      <a href="#notes">Preview Notes</a>
+    </nav>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>This page is only for data preview. It is meant to help team members inspect what the challenge trajectories look like before making modeling decisions.</p>
+      <div class="links">
+        <a href="https://posttraining-for-robotics.github.io/">Workshop homepage</a>
+        <a href="https://huggingface.co/datasets/Posttraining-RFM-RSS2026/Challenge-phase1-dataset">Dataset</a>
+      </div>
+      <div class="ok">
+        The embedded player below uses compressed image slices, not raw MP4 files. Raw sampled videos remain local under <code>reports/video_samples/</code> and should not be committed.
+      </div>
+    </section>
+
+    <section id="schema">
+      <h2>Data Schema</h2>
+      <p>The dataset is LeRobot v2.1 style. Each task/subset has parquet trajectories and three synchronized camera videos.</p>
+      <pre>Challenge-phase1-dataset/
+  insert-mouse-battery/
+    expert-data/
+    failure-data/
+    success-and-hil-data/
+  seal-water-bottle-cap/
+    expert-data/
+    failure-data/
+    success-and-hil-data/
+  tower-of-hanoi-game/
+    expert-data/
+    failure-data/
+    success-and-hil-data/</pre>
+      <h3>State / Action Layout</h3>
+      <pre>[0:6]   left arm joints
+[6]     left gripper, normalized [0, 1]
+[7:13]  right arm joints
+[13]    right gripper, normalized [0, 1]</pre>
+      <h3>Camera Views</h3>
+      <ul>
+        <li><code>observation.images.cam_high</code>: overhead/top view.</li>
+        <li><code>observation.images.cam_left_wrist</code>: left wrist camera.</li>
+        <li><code>observation.images.cam_right_wrist</code>: right wrist camera.</li>
+      </ul>
+      <h3>Commander State</h3>
+      <ul>
+        <li><code>teleop</code>: human operator control.</li>
+        <li><code>inference</code>: autonomous baseline policy control.</li>
+        <li><code>pre_teleop</code>: transition window before human takeover.</li>
+        <li><code>restore</code> / <code>align</code>: cleanup or alignment/reset-related segments.</li>
+      </ul>
+    </section>
+
+    <section id="statistics">
+      <h2>Dataset Statistics</h2>
+      <p>Local parquet/meta has been downloaded. The preview samples below are converted from a small subset of MP4 videos.</p>
+      <table>
+        <thead><tr><th>Task</th><th>Subset</th><th>Episodes</th><th>Frames</th><th>Hours</th></tr></thead>
+        <tbody>
+          <tr><td>insert-mouse-battery</td><td>expert</td><td>831</td><td>2,085,520</td><td>9.65</td></tr>
+          <tr><td>insert-mouse-battery</td><td>failure</td><td>125</td><td>314,899</td><td>1.46</td></tr>
+          <tr><td>insert-mouse-battery</td><td>success/HIL</td><td>164</td><td>692,068</td><td>3.20</td></tr>
+          <tr><td>seal-water-bottle-cap</td><td>expert</td><td>379</td><td>2,036,650</td><td>9.43</td></tr>
+          <tr><td>seal-water-bottle-cap</td><td>failure</td><td>91</td><td>311,081</td><td>1.44</td></tr>
+          <tr><td>seal-water-bottle-cap</td><td>success/HIL</td><td>112</td><td>750,019</td><td>3.47</td></tr>
+          <tr><td>tower-of-hanoi-game</td><td>expert</td><td>1004</td><td>2,143,353</td><td>9.92</td></tr>
+          <tr><td>tower-of-hanoi-game</td><td>failure</td><td>296</td><td>576,824</td><td>2.67</td></tr>
+          <tr><td>tower-of-hanoi-game</td><td>success/HIL</td><td>207</td><td>572,616</td><td>2.65</td></tr>
+        </tbody>
+      </table>
+      <h3>HIL Counts in success-and-hil-data</h3>
+      <table>
+        <thead><tr><th>Task</th><th>Inference Frames</th><th>Teleop Frames</th><th>Mixed Episodes</th></tr></thead>
+        <tbody>
+          <tr><td>insert-mouse-battery</td><td>421,865</td><td>270,203</td><td>128 / 164</td></tr>
+          <tr><td>seal-water-bottle-cap</td><td>636,136</td><td>109,303</td><td>56 / 112</td></tr>
+          <tr><td>tower-of-hanoi-game</td><td>390,294</td><td>170,598</td><td>117 / 207</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="samples">
+      <h2>Sampled Trajectories</h2>
+      <p>The player includes one <code>expert-data</code>, one <code>failure-data</code>, and one <code>success-and-hil-data</code> episode per task. Use play/pause, slider, or numbered slices to inspect the trajectory.</p>
+      <div class="warn">
+        Current embedded preview: 9 episodes, 3 cameras per episode, 64 sampled slices per camera, about 17 MB total. Raw MP4 samples are about 597 MB and are intentionally git-ignored.
+      </div>
+      <div id="frame-player">Loading frame player...</div>
+    </section>
+
+    <section id="notes">
+      <h2>Preview Notes</h2>
+      <ul>
+        <li><code>subtask</code> is currently <code>TODO</code> everywhere, so it is not useful as a stage label.</li>
+        <li><code>expert-data</code> is all <code>teleop</code>.</li>
+        <li><code>success-and-hil-data</code> contains mixed <code>inference</code> and <code>teleop</code> segments, making it useful for inspecting human takeover and correction behavior.</li>
+        <li><code>failure-data</code> is not cleanly negative frame-by-frame; some episodes include reset or teleop-related segments.</li>
+        <li>Do not train windows that straddle <code>inference -> teleop</code> boundaries without filtering, because the dataset documentation notes possible discontinuities at takeover.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const framePlayerState = new Map();
+
+    function frameCameraKeys(episode) {
+      return Object.keys(episode.cameras);
+    }
+
+    function frameAsset(path) {
+      return `../frame_viewer/${path}`;
+    }
+
+    function setFrame(root, episode, idx) {
+      idx = Math.max(0, Math.min(episode.n_frames - 1, idx));
+      framePlayerState.get(root).frame = idx;
+      root.querySelector(".frame-label").textContent = `${idx + 1} / ${episode.n_frames}`;
+      root.querySelector("input[type=range]").value = idx;
+      for (const camera of frameCameraKeys(episode)) {
+        root.querySelector(`img[data-camera="${camera}"]`).src = frameAsset(episode.cameras[camera][idx]);
+      }
+      for (const button of root.querySelectorAll(".frame-slice")) {
+        button.classList.toggle("active", Number(button.dataset.idx) === idx);
+      }
+    }
+
+    function toggleFramePlayback(root, episode) {
+      const state = framePlayerState.get(root);
+      const playButton = root.querySelector(".frame-play");
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+        playButton.textContent = "Play";
+        return;
+      }
+      playButton.textContent = "Pause";
+      state.timer = setInterval(() => {
+        setFrame(root, episode, (state.frame + 1) % episode.n_frames);
+      }, 150);
+    }
+
+    function renderFrameEpisode(episode) {
+      const root = document.createElement("div");
+      root.className = "frame-episode";
+      root.innerHTML = `
+        <h3><code>${episode.task}</code> / <code>${episode.subset}</code> / episode <code>${episode.episode}</code></h3>
+        <div class="frame-controls">
+          <button class="frame-play">Play</button>
+          <button class="frame-prev">Prev</button>
+          <button class="frame-next">Next</button>
+          <input type="range" min="0" max="${episode.n_frames - 1}" value="0">
+          <span class="frame-label">1 / ${episode.n_frames}</span>
+        </div>
+        <div class="frame-views">
+          ${frameCameraKeys(episode).map(camera => `
+            <div class="frame-view">
+              <div class="frame-view-title">${camera}</div>
+              <img data-camera="${camera}" src="${frameAsset(episode.cameras[camera][0])}" alt="${camera}">
+            </div>
+          `).join("")}
+        </div>
+        <div class="frame-slices">
+          ${Array.from({length: episode.n_frames}, (_, idx) => `<button class="frame-slice" data-idx="${idx}">${idx + 1}</button>`).join("")}
+        </div>
+      `;
+      framePlayerState.set(root, {frame: 0, timer: null});
+      root.querySelector(".frame-play").addEventListener("click", () => toggleFramePlayback(root, episode));
+      root.querySelector(".frame-prev").addEventListener("click", () => setFrame(root, episode, framePlayerState.get(root).frame - 1));
+      root.querySelector(".frame-next").addEventListener("click", () => setFrame(root, episode, framePlayerState.get(root).frame + 1));
+      root.querySelector("input[type=range]").addEventListener("input", event => setFrame(root, episode, Number(event.target.value)));
+      for (const button of root.querySelectorAll(".frame-slice")) {
+        button.addEventListener("click", () => setFrame(root, episode, Number(button.dataset.idx)));
+      }
+      setFrame(root, episode, 0);
+      return root;
+    }
+
+    async function loadFramePlayer() {
+      const mount = document.getElementById("frame-player");
+      try {
+        const response = await fetch("../frame_viewer/manifest.json");
+        const episodes = await response.json();
+        mount.innerHTML = "";
+        for (const episode of episodes) {
+          mount.appendChild(renderFrameEpisode(episode));
+        }
+      } catch (error) {
+        mount.innerHTML = `<div class="warn">Could not load frame viewer assets: ${error}</div>`;
+      }
+    }
+
+    loadFramePlayer();
+  </script>
+</body>
+</html>
